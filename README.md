@@ -38,7 +38,7 @@ Cursor **Rules** 是常驻或按 glob 注入的短指令（`.mdc` / User Rules�
 | `user/01-shougong-zijian.md` | 收工自检 |
 | `user/02-batch-family.md` | 整族批量改口令（配合 batch-family skill） |
 | `user/03-git-network-product.md` | Git / 代理 / 通序品牌 / 分仓 |
-| `user/04-context-half-new-chat.md` | 约 50%–70% 自动交接并提醒新开（配合 session-handoff） |
+| `user/04-context-half-new-chat.md` | 50%–70%（约 60%）交接提醒；超过 70% 必须特别提醒新开（配合 session-handoff） |
 
 ### 全局 `.mdc`（`~/.cursor/rules/`）
 
@@ -77,7 +77,7 @@ Cursor **Rules** 是常驻或按 glob 注入的短指令（`.mdc` / User Rules�
 
 | Rule | 配套 Skill（在 skills 仓） | 说明 |
 | --- | --- | --- |
-| `context-half-new-chat`（user + cursor-global） | **session-handoff** | 约 60% 写检查点；文末给交接与待打开 md 路径 |
+| `context-half-new-chat`（user + cursor-global） | **session-handoff** | 50%–70%（约 60%）提醒并给收工块；超过 70% 必须特别提醒新开 |
 | `user/02-batch-family.md` | **batch-family** | Rule 定口令边界；Skill 执行整族改 |
 | `user/01-shougong-zijian.md` | **change-test-md**（可选） | 收工自检后出测试单 |
 | `projects/mes-workbench/*` | night-self-check / change-test-md / session-handoff | 在 MES 仓工作时叠加 |
@@ -134,7 +134,9 @@ git clone https://github.com/ZDS111169/rules.git
 
 - 从 skills 仓拆出独立 Rules 库  
 - 收录 User Rules、全局 `.mdc`、MES/ERP 项目规则  
-- 声明与 session-handoff / batch-family / change-test-md 的配套关系  
+- 声明与 session-handoff / batch-family / change-test-md 的配套关系
+- `context-half-new-chat`：50%–70%（约 60%）写交接提醒；超过 70% 必须特别提醒新开
+- `context-half-new-chat`：低于 50% 不出收工块；以 session-handoff 用户级 hook 的「[上下文提醒]」为准（Agent 看不到百分比）  
 
 ---
 
