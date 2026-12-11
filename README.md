@@ -19,7 +19,7 @@
 
 Cursor **Rules** 是常驻或按 glob 注入的短指令（`.mdc` / User Rules），用来约束 Agent 行为。本仓库是这些规则的 **Git 备份与同步源**，结构仿 skills 仓：一份总 README + 分类目录。
 
-仓库：`ZDS111169/rules`  
+仓库：[`ZDS111169/rules`](https://github.com/ZDS111169/rules)（公开）  
 姊妹仓（Skills）：`ZDS111169/skills`
 
 > **重要声明（请先读）**  
@@ -38,7 +38,7 @@ Cursor **Rules** 是常驻或按 glob 注入的短指令（`.mdc` / User Rules�
 | `user/01-shougong-zijian.md` | 收工自检 |
 | `user/02-batch-family.md` | 整族批量改口令（配合 batch-family skill） |
 | `user/03-git-network-product.md` | Git / 代理 / 通序品牌 / 分仓 |
-| `user/04-context-half-new-chat.md` | 上下文半满提醒新开（配合 session-handoff skill） |
+| `user/04-context-half-new-chat.md` | 约 50%–70% 自动交接并提醒新开（配合 session-handoff） |
 
 ### 全局 `.mdc`（`~/.cursor/rules/`）
 
@@ -77,9 +77,9 @@ Cursor **Rules** 是常驻或按 glob 注入的短指令（`.mdc` / User Rules�
 
 | Rule | 配套 Skill（在 skills 仓） | 说明 |
 | --- | --- | --- |
-| `user/04-…` + `cursor-global/context-half-new-chat.mdc` | **session-handoff** | Rule 负责提醒；Skill 写交接文件并给出可复制绝对路径 |
+| `context-half-new-chat`（user + cursor-global） | **session-handoff** | 约 60% 写检查点；文末给交接与待打开 md 路径 |
 | `user/02-batch-family.md` | **batch-family** | Rule 定口令边界；Skill 执行整族改 |
-| `user/01-shougong-zijian.md` | **change-test-md**（可选） | 收工自检后常接「生成测试 md」；测试技能口令见 skills README，**ERP/MES 不是触发词** |
+| `user/01-shougong-zijian.md` | **change-test-md**（可选） | 收工自检后出测试单 |
 | `projects/mes-workbench/*` | night-self-check / change-test-md / session-handoff | 在 MES 仓工作时叠加 |
 | `projects/erp-workbench/*` | 同上（端口铁律等） | 在 ERP 仓工作时叠加 |
 
