@@ -38,13 +38,13 @@ Cursor **Rules** 是常驻或按 glob 注入的短指令（`.mdc` / User Rules�
 | `user/01-shougong-zijian.md` | 收工自检 |
 | `user/02-batch-family.md` | 整族批量改口令（配合 batch-family skill） |
 | `user/03-git-network-product.md` | Git / 代理 / 通序品牌 / 分仓 |
-| `user/04-context-half-new-chat.md` | 50%–70%（约 60%）交接提醒；超过 70% 必须特别提醒新开（配合 session-handoff） |
+| `user/04-context-half-new-chat.md` | 不要贴进 User Rules；全文只在 `context-half-new-chat.mdc` |
 
 ### 全局 `.mdc`（`~/.cursor/rules/`）
 
 | 文件 | 一句话 |
 | --- | --- |
-| `cursor-global/common-rules.mdc` | 核心运行时规则 |
+| `cursor-global/common-rules.mdc` | 常驻短约束（alwaysApply）；长步骤在技能里 |
 | `cursor-global/context-half-new-chat.mdc` | 半满新开（alwaysApply） |
 | `cursor-global/collaboration-standards.mdc` | 协作规范 |
 | `cursor-global/code-quality-dry-standards.mdc` | DRY |
@@ -77,7 +77,7 @@ Cursor **Rules** 是常驻或按 glob 注入的短指令（`.mdc` / User Rules�
 
 | Rule | 配套 Skill（在 skills 仓） | 说明 |
 | --- | --- | --- |
-| `context-half-new-chat`（user + cursor-global） | **session-handoff** | 50%–70%（约 60%）提醒并给收工块；超过 70% 必须特别提醒新开 |
+| `cursor-global/context-half-new-chat.mdc` | **session-handoff** | 半满只留这一份常驻规则；步骤在技能里。不要再贴 `user/04` |
 | `user/02-batch-family.md` | **batch-family** | Rule 定口令边界；Skill 执行整族改 |
 | `user/01-shougong-zijian.md` | **change-test-md**（可选） | 收工自检后出测试单 |
 | `projects/mes-workbench/*` | night-self-check / change-test-md / session-handoff | 在 MES 仓工作时叠加 |
@@ -98,7 +98,8 @@ git clone https://github.com/ZDS111169/rules.git
 | 本仓路径 | 拷到 |
 | --- | --- |
 | `cursor-global/*.mdc` | `%USERPROFILE%\.cursor\rules\` |
-| `user/*.md` | Cursor Settings → Rules → User Rules（需手工对照粘贴或保持导出同步） |
+| `user/01`–`03` | Cursor Settings → Rules → User Rules（手工对照粘贴） |
+| `user/04-context-half-new-chat.md` | 不要粘贴。半满以 `cursor-global/context-half-new-chat.mdc` 为准 |
 | `projects/mes-workbench/*` | `mes-workbench/.cursor/rules/` |
 | `projects/erp-workbench/*` | `erp-workbench/.cursor/rules/` |
 
@@ -129,6 +130,11 @@ git clone https://github.com/ZDS111169/rules.git
 ---
 
 ## 更新日志
+
+### 2026-12-12
+
+- `common-rules.mdc` 收到常驻短约束：不预读其它规则、不生成规则文件、不在回复里罗列规则名
+- 半满全文只留 `context-half-new-chat.mdc`；`user/04` 改为不要贴进 User Rules，避免注入两遍
 
 ### 2026-12-11
 

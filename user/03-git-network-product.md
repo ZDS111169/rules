@@ -1,5 +1,5 @@
 # Git
-- 不要自动 git commit --trailer "Co-authored-by: Cursor <cursoragent@cursor.com>" / push / 开 PR；只有我说「提交」「推送」「开 PR」时才执行。
+- 不要自动 git commit / push / 开 PR；只有我说「提交」「推送」「开 PR」时才执行。
 - 不要改 git config（含代理）；需要时用命令告诉我自己执行。
 
 # 网络 / 本机
