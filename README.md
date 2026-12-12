@@ -136,7 +136,8 @@ git clone https://github.com/ZDS111169/rules.git
 - 收录 User Rules、全局 `.mdc`、MES/ERP 项目规则  
 - 声明与 session-handoff / batch-family / change-test-md 的配套关系
 - `context-half-new-chat`：50%–70%（约 60%）写交接提醒；超过 70% 必须特别提醒新开
-- `context-half-new-chat`：低于 50% 不出收工块；以 session-handoff 用户级 hook 的「[上下文提醒]」为准（Agent 看不到百分比）  
+- `context-half-new-chat`：低于 50% 不出收工块；以 session-handoff 用户级 hook 的「[上下文提醒]」为准（Agent 看不到百分比）
+- `context-half-new-chat`：提醒前的进度与结论写入交接 md；新窗口读 md 续做，不重新推演  
 
 ---
 
